@@ -224,3 +224,38 @@ npm start
 6. В `draft` отправьте `approve` с payload `{`: получите Illegal. Затем `submit` с тем же payload: получите Invalid payload. Состояние не изменится.
 
 Тесты Java проверяют эти сценарии, права, cookie владельца, ошибки тела, CORS, TTL, клонирование, независимость итератора и параллельные операции. Оригинальные тесты фронтенда запускаются командой `npm test` из `frontend`.
+
+
+## Установка на VDS из GitHub
+
+На Ubuntu 24.04 amd64 откройте консоль под root и выполните:
+
+```bash
+mkdir -p /root/state-machine-upload
+cd /root/state-machine-upload
+curl -fL https://raw.githubusercontent.com/shablnskliy/state-machine-java/main/state-machine.jar -o state-machine.jar
+curl -fL https://raw.githubusercontent.com/shablnskliy/state-machine-java/main/install-vps.sh -o install-vps.sh
+bash install-vps.sh ВАШ_IP
+```
+
+Установщик проверяет свободные порты 3100 и 8088, устанавливает Java 21,
+создаёт службу state-machine и отдельную конфигурацию Nginx.
+Интерфейс доступен по http://ВАШ_IP:8088. Порт TCP 8088 должен быть доступен
+снаружи сервера. Пароль admin генерируется при установке и выводится в консоли,
+а также сохраняется в /etc/state-machine.env с доступом только root.
+
+Служба получает лимит памяти 512 МиБ и процессорную квоту одного ядра,
+Java heap ограничен 256 МиБ. Приложения разделяют ресурсы VDS.
+Автоматы и публикации хранятся в памяти до перезапуска.
+
+Установщик предназначен для первой установки. При обнаружении существующей
+установки или занятых портов он останавливается. При ошибке после частичной
+установки проверьте её состояние перед повторным запуском.
+Проверены синтаксис Bash и загрузка файлов из GitHub.
+Запуск на целевом VDS ещё предстоит проверить.
+
+```bash
+systemctl status state-machine --no-pager
+journalctl -u state-machine -n 50 --no-pager
+nginx -t
+```
