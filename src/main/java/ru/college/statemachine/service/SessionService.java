@@ -6,6 +6,8 @@ import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import ru.college.statemachine.api.ApiException;
 import ru.college.statemachine.domain.StateMachine;
+import ru.college.statemachine.domain.StranglerRouter;
+import org.springframework.beans.factory.annotation.Autowired;
 import java.time.*;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
@@ -27,8 +29,16 @@ public class SessionService {
     private final ObjectMapper json;
     private final Clock clock;
     private final Duration ttl;
+    private final StranglerRouter router;
     public SessionService(RevisionRepository revisions, ObjectMapper json, Clock clock,
                           @Value("${machine.session-ttl:PT30M}") Duration ttl) {
+        this(revisions, json, clock, ttl, "submit,approve");
+    }
+    @Autowired
+    public SessionService(RevisionRepository revisions, ObjectMapper json, Clock clock,
+                          @Value("${machine.session-ttl:PT30M}") Duration ttl,
+                          @Value("${machine.migrated-events:submit,approve}") String migratedEvents) {
+        router = new StranglerRouter(migratedEvents);
         this.revisions = revisions;
         this.json = json.copy().disable(com.fasterxml.jackson.core.JsonParser.Feature.STRICT_DUPLICATE_DETECTION);
         this.clock = clock; this.ttl = ttl;
@@ -43,7 +53,7 @@ public class SessionService {
     public Snapshot read(String id, String owner) { return with(id, owner, c -> c.machine.snapshot(id)); }
     public Snapshot dispatch(String id, String owner, String event, String payload) {
         return with(id, owner, c -> {
-            c.machine.dispatch(event, payload, json, clock);
+            c.machine.dispatch(event, payload, json, clock, router);
             return c.machine.snapshot(id);
         });
     }

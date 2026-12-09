@@ -63,7 +63,7 @@ function edgePoints(from, to, nodeWidth) {
 }
 function drawEdge(context, edge) {
     const { points: [start, first, second, end], active } = edge;
-    const color = active ? '#bbafff' : '#7b8ba8';
+    const color = active ? '#333333' : '#777777';
     context.strokeStyle = color;
     context.fillStyle = color;
     context.lineWidth = active ? 2 : 1.35;
@@ -89,9 +89,9 @@ function drawLabel(context, { points, event, active, index }) {
     context.textAlign = 'center';
     context.textBaseline = 'middle';
     const width = context.measureText(caption).width + 10;
-    context.fillStyle = '#131e33';
+    context.fillStyle = '#f5f5f5';
     context.fillRect(x - width / 2, y - 8, width, 16);
-    context.fillStyle = active ? '#ddd5ff' : '#b5c3da';
+    context.fillStyle = active ? '#222222' : '#555555';
     context.fillText(caption, x, y);
 }
 export class StateGraph {
