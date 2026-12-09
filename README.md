@@ -259,3 +259,24 @@ systemctl status state-machine --no-pager
 journalctl -u state-machine -n 50 --no-pager
 nginx -t
 ```
+
+
+## Примеры для демонстрации
+
+В разделе «Управление схемами» выберите пример из списка и нажмите
+«Загрузить пример». Он появится в редакторе. Затем опубликуйте схему и создайте
+нового клиента либо перезагрузите схему выбранного клиента.
+
+| Файл в frontend/examples | Сценарий для показа |
+| --- | --- |
+| order-v1.json | submit → approve, завершение согласования |
+| order-v2.json | submit → approve → archive, новая версия процесса |
+| traffic-light.json | tick → tick → tick, замкнутый цикл |
+| door.json | lock → unlock → open → close, ограничения доступных событий |
+| elevator.json | up → up → down → down, движение по этажам |
+| support-ticket.json | assign → start → wait → reply → resolve → reopen → resolve → confirm |
+| delivery.json | submit → dispatch → arrive → collect, доставка до получателя |
+
+В поддержке есть возврат к работе и ожидание ответа. В доставке предусмотрены
+отмена и возврат. Конечные состояния имеют пустой список переходов.
+Все семь схем проходят валидаторы фронтенда и Java API.

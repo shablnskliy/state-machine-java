@@ -101,8 +101,18 @@
         <section class="panel editor-panel" aria-labelledby="editor-title">
           <div class="panel-header"><div><h2 id="editor-title">Редактор схемы</h2><p>Загрузите файл .json или .txt либо вставьте JSON вручную.</p></div><span class="meta-value">UTF-8</span></div>
           <form id="schema-form" class="editor-body">
-            <div class="editor-toolbar"><label class="button button-secondary file-label">Выбрать файл<input id="schema-file" type="file" accept=".json,.txt,application/json,text/plain"></label><button type="button" class="button button-secondary" id="load-example">Загрузить пример с архивом</button></div>
-            <p class="field-hint">Для первого знакомства загрузите пример. В нём добавлен переход archive в состояние «В архиве».</p>
+            <div class="editor-toolbar"><label class="button button-secondary file-label">Выбрать файл<input id="schema-file" type="file" accept=".json,.txt,application/json,text/plain"></label><label class="sr-only" for="example-choice">Пример схемы</label>
+              <select id="example-choice" aria-label="Пример схемы">
+                <option value="order-v1.json">Согласование заявки v1</option>
+                <option value="order-v2.json" selected>Согласование заявки v2 с архивом</option>
+                <option value="traffic-light.json">Светофор</option>
+                <option value="door.json">Дверь с замком</option>
+                <option value="elevator.json">Лифт на три этажа</option>
+                <option value="support-ticket.json">Заявка технической поддержки</option>
+                <option value="delivery.json">Доставка посылки</option>
+              </select>
+              <button type="button" class="button button-secondary" id="load-example">Загрузить пример</button></div>
+            <p class="field-hint">Выберите пример и загрузите его в редактор. Для запуска опубликуйте схему и создайте нового клиента.</p>
             <label class="field-label editor-label" for="schema-text">JSON схемы</label>
             <textarea id="schema-text" class="schema-editor" rows="18" spellcheck="false" wrap="off" aria-describedby="schema-help schema-result"></textarea>
             <p id="schema-help" class="field-hint">Поля initial и target должны ссылаться на существующие id. Имена событий внутри одного состояния уникальны.</p>

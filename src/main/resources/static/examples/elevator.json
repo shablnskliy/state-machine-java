@@ -1,0 +1,41 @@
+{
+  "id": "elevator",
+  "title": "Лифт на три этажа",
+  "initial": "floor1",
+  "states": [
+    {
+      "id": "floor1",
+      "label": "Первый этаж",
+      "transitions": [
+        {
+          "event": "up",
+          "target": "floor2"
+        }
+      ]
+    },
+    {
+      "id": "floor2",
+      "label": "Второй этаж",
+      "transitions": [
+        {
+          "event": "up",
+          "target": "floor3"
+        },
+        {
+          "event": "down",
+          "target": "floor1"
+        }
+      ]
+    },
+    {
+      "id": "floor3",
+      "label": "Третий этаж",
+      "transitions": [
+        {
+          "event": "down",
+          "target": "floor2"
+        }
+      ]
+    }
+  ]
+}

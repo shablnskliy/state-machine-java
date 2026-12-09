@@ -36,6 +36,7 @@ const controls = {
   publish: control('publish-schema', HTMLButtonElement),
   validateSchema: control('validate-schema', HTMLButtonElement),
   loadExample: control('load-example', HTMLButtonElement),
+  exampleChoice: control('example-choice', HTMLSelectElement),
   system: byId('system-message'),
 };
 const sections = { runner: byId('runner-view'), admin: byId('admin-view') };
@@ -334,6 +335,7 @@ function setEditorBusy(busy: boolean): void {
   controls.validateSchema.disabled = busy;
   controls.schemaFile.disabled = busy;
   controls.loadExample.disabled = busy;
+  controls.exampleChoice.disabled = busy;
   controls.schemaText.readOnly = busy;
   byId('schema-form').setAttribute('aria-busy', String(busy));
 }
@@ -409,9 +411,19 @@ function bindControls(example: MachineSchema): void {
     });
   });
 
-  controls.loadExample.addEventListener('click', () => {
-    controls.schemaText.value = JSON.stringify(example, null, 2);
-    notice(controls.schemaResult, '', 'Пример загружен в редактор.');
+  controls.loadExample.addEventListener('click', async () => {
+    if (controls.loadExample.disabled) return;
+    setEditorBusy(true);
+    try {
+      const file = controls.exampleChoice.value;
+      const schema = file === 'order-v2.json' ? example : await getExample(file);
+      controls.schemaText.value = JSON.stringify(schema, null, 2);
+      notice(controls.schemaResult, '', `Пример «${schema.title}» загружен в редактор.`);
+    } catch (error) {
+      notice(controls.schemaResult, 'error', errorMessage(error));
+    } finally {
+      setEditorBusy(false);
+    }
   });
 
   // Чтение файла заполняет только редактор. Публикация выполняется отдельной кнопкой.

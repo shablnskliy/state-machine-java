@@ -1,0 +1,83 @@
+{
+  "id": "support-ticket",
+  "title": "Заявка технической поддержки",
+  "initial": "new",
+  "states": [
+    {
+      "id": "new",
+      "label": "Новая",
+      "transitions": [
+        {
+          "event": "assign",
+          "target": "assigned"
+        },
+        {
+          "event": "cancel",
+          "target": "cancelled"
+        }
+      ]
+    },
+    {
+      "id": "assigned",
+      "label": "Назначена",
+      "transitions": [
+        {
+          "event": "start",
+          "target": "in_progress"
+        },
+        {
+          "event": "cancel",
+          "target": "cancelled"
+        }
+      ]
+    },
+    {
+      "id": "in_progress",
+      "label": "В работе",
+      "transitions": [
+        {
+          "event": "resolve",
+          "target": "resolved"
+        },
+        {
+          "event": "wait",
+          "target": "waiting"
+        }
+      ]
+    },
+    {
+      "id": "waiting",
+      "label": "Ожидание ответа",
+      "transitions": [
+        {
+          "event": "reply",
+          "target": "in_progress"
+        }
+      ]
+    },
+    {
+      "id": "resolved",
+      "label": "Решена",
+      "transitions": [
+        {
+          "event": "confirm",
+          "target": "closed"
+        },
+        {
+          "event": "reopen",
+          "target": "in_progress"
+        }
+      ]
+    },
+    {
+      "id": "closed",
+      "label": "Закрыта",
+      "transitions": []
+    },
+    {
+      "id": "cancelled",
+      "label": "Отменена",
+      "transitions": []
+    }
+  ]
+}

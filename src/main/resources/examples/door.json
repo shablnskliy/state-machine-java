@@ -1,0 +1,41 @@
+{
+  "id": "door",
+  "title": "Дверь с замком",
+  "initial": "closed",
+  "states": [
+    {
+      "id": "closed",
+      "label": "Закрыта",
+      "transitions": [
+        {
+          "event": "open",
+          "target": "opened"
+        },
+        {
+          "event": "lock",
+          "target": "locked"
+        }
+      ]
+    },
+    {
+      "id": "opened",
+      "label": "Открыта",
+      "transitions": [
+        {
+          "event": "close",
+          "target": "closed"
+        }
+      ]
+    },
+    {
+      "id": "locked",
+      "label": "Заперта",
+      "transitions": [
+        {
+          "event": "unlock",
+          "target": "closed"
+        }
+      ]
+    }
+  ]
+}

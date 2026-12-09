@@ -17,6 +17,11 @@ const files = new Map<string, [string, string]>([
   ['/src/http-gateway.js', ['../src/http-gateway.js', 'text/javascript; charset=utf-8']],
   ['/examples/order-v1.json', ['../../examples/order-v1.json', 'application/json; charset=utf-8']],
   ['/examples/order-v2.json', ['../../examples/order-v2.json', 'application/json; charset=utf-8']],
+  ['/examples/door.json', ['../../examples/door.json', 'application/json; charset=utf-8']],
+  ['/examples/elevator.json', ['../../examples/elevator.json', 'application/json; charset=utf-8']],
+  ['/examples/support-ticket.json', ['../../examples/support-ticket.json', 'application/json; charset=utf-8']],
+  ['/examples/delivery.json', ['../../examples/delivery.json', 'application/json; charset=utf-8']],
+  ['/examples/traffic-light.json', ['../../examples/traffic-light.json', 'application/json; charset=utf-8']],
   ['/docs/BACKEND_HANDOFF.md', ['../../docs/BACKEND_HANDOFF.md', 'text/markdown; charset=utf-8']],
   ['/docs/openapi.json', ['../../docs/openapi.json', 'application/json; charset=utf-8']],
 ]);

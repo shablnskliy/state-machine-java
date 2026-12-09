@@ -257,3 +257,5 @@ input, textarea { border-radius: 0; }
 .graph-legend .legend-next { background: #ddd; border-color: #555; }
 .quick-guide summary, .client-tab[aria-selected="true"] { background: #eee; color: #222; border-color: #999; }
 .current-state strong, .current-state code, .current-state span { color: #222; }
+
+#example-choice { max-width: 100%; min-width: 0; padding: 8px; border: 1px solid #999; border-radius: 0; background: white; color: #222; font: inherit; }

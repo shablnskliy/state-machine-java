@@ -1,0 +1,74 @@
+{
+  "id": "delivery",
+  "title": "Доставка посылки",
+  "initial": "created",
+  "states": [
+    {
+      "id": "created",
+      "label": "Создана",
+      "transitions": [
+        {
+          "event": "submit",
+          "target": "accepted"
+        },
+        {
+          "event": "cancel",
+          "target": "cancelled"
+        }
+      ]
+    },
+    {
+      "id": "accepted",
+      "label": "Принята",
+      "transitions": [
+        {
+          "event": "dispatch",
+          "target": "shipping"
+        }
+      ]
+    },
+    {
+      "id": "shipping",
+      "label": "В пути",
+      "transitions": [
+        {
+          "event": "arrive",
+          "target": "ready"
+        },
+        {
+          "event": "return",
+          "target": "returned"
+        }
+      ]
+    },
+    {
+      "id": "ready",
+      "label": "Готова к выдаче",
+      "transitions": [
+        {
+          "event": "collect",
+          "target": "delivered"
+        },
+        {
+          "event": "return",
+          "target": "returned"
+        }
+      ]
+    },
+    {
+      "id": "delivered",
+      "label": "Получена",
+      "transitions": []
+    },
+    {
+      "id": "returned",
+      "label": "Возвращена",
+      "transitions": []
+    },
+    {
+      "id": "cancelled",
+      "label": "Отменена",
+      "transitions": []
+    }
+  ]
+}
